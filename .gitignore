@@ -1,0 +1,13 @@
+.venv/
+.uv-cache/
+.playwright-browsers/
+.pytest-tmp/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+dist/
+output/
+artifacts/
+data/manifest.json
+data/failures.json

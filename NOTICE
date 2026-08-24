@@ -1,0 +1,49 @@
+Yandex ML Handbook PDF Builder
+
+Copyright (C) 2026 Ilya Rodin (@ouroboros-official)
+
+This project is licensed under the GNU Affero General Public License,
+version 3 only (AGPL-3.0-only). See the LICENSE file for the complete
+license terms.
+
+Attribution request (not an additional license restriction)
+-----------------------------------------------------------
+
+If you use, modify, or redistribute this project, please preserve this
+NOTICE where reasonably practical and credit:
+
+    Yandex ML Handbook PDF Builder
+    Copyright (C) 2026 Ilya Rodin (@ouroboros-official)
+
+with a link to the original repository:
+https://github.com/ouroboros-official/yandex-ml-handbook-pdf-builder
+
+This attribution request is intended only to preserve provenance and help
+users locate the original project. It is not an additional condition,
+restriction, or requirement beyond the terms of AGPL-3.0-only.
+
+Third-party content and trademarks
+----------------------------------
+
+The Yandex ML Handbook lesson text, images, formulas, site styles, names,
+logos, trademarks, and other third-party content remain the property of
+their respective owners.
+
+Such content is not licensed or relicensed under AGPL-3.0-only by this
+project.
+
+This repository distributes exporter/builder source code and public course
+metadata. It does not distribute downloaded Yandex ML Handbook lesson
+content or generated PDF copies of the Handbook.
+
+The authoritative public source consumed by the exporter is:
+https://education.yandex.ru/handbook/ml
+
+This is an independent project and is not affiliated with, endorsed by,
+sponsored by, or officially associated with Yandex or Yandex Education.
+
+"Yandex" and related names, logos, and marks are trademarks of their
+respective owners.
+
+Third-party software dependencies used by this project remain subject to
+their respective licenses.

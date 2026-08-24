@@ -1,0 +1,29 @@
+{
+  "inspected_at": "2026-08-24T00:45:00Z",
+  "source": "https://education.yandex.ru/handbook/ml",
+  "representative_articles": [
+    "https://education.yandex.ru/handbook/ml/article/yazykovye-modeli",
+    "https://education.yandex.ru/handbook/ml/article/transformery"
+  ],
+  "findings": {
+    "application": "Next.js SPA with server-rendered React Flight data",
+    "complete_structure_source": "public self.__next_f Flight hydration payload in an article document",
+    "sidebar_scope": "current chapter only",
+    "dedicated_structure_api_observed": false,
+    "network_data": "document and Next.js _rsc prefetch responses; no separate content catalog API observed",
+    "ordering_fields": ["chapters array order", "Articles array order", "numberInCourse"],
+    "content_selector": "#wysiwyg-client-content",
+    "chapter_count": 16,
+    "lesson_count": 72,
+    "duplicate_slugs": 0,
+    "duplicate_lesson_numbers": 0,
+    "duplicate_output_filenames": 0
+  },
+  "confirmed_cleanup_selectors": [
+    "#inline-hanbook-community-banner"
+  ],
+  "known_source_asset_issue": {
+    "article": "mnogomernye-raspredeleniya",
+    "description": "Six legacy dice-face assets return HTTP 403 and are replaced by semantic Unicode dice glyphs in print output."
+  }
+}
