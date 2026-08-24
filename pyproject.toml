@@ -3,11 +3,11 @@ name = "yandex-ml-handbook-parser"
 version = "0.1.0"
 description = "Reproducible local exporter for the public Yandex ML Handbook"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Ilya Rodin" }]
 requires-python = ">=3.11"
 classifiers = [
-    "License :: OSI Approved :: GNU Affero General Public License v3",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -23,6 +23,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/ouroboros-official/yandex-ml-handbook-pdf-builder"
 Repository = "https://github.com/ouroboros-official/yandex-ml-handbook-pdf-builder"
+Issues = "https://github.com/ouroboros-official/yandex-ml-handbook-pdf-builder/issues"
 
 [dependency-groups]
 dev = [
@@ -39,7 +40,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/handbook_parser"]
-include = ["LICENSE", "NOTICE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

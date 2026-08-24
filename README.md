@@ -19,6 +19,18 @@ Poppler не требуется: PDF проверяются и рендерят�
 
 ## Установка
 
+Как готовый Python-пакет напрямую из GitHub:
+
+```bash
+pip install "git+https://github.com/ouroboros-official/yandex-ml-handbook-pdf-builder.git"
+playwright install chromium
+handbook --help
+```
+
+Короткая установка по имени с PyPI пока недоступна: пакет туда не публиковался.
+
+Для разработки из клонированного репозитория:
+
 ```bash
 uv sync
 uv run playwright install chromium
