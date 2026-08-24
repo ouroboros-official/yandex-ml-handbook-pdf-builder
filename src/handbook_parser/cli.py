@@ -36,6 +36,22 @@ def _find_lesson(manifest: Manifest, value: str) -> Lesson:
     raise ValueError(f"Lesson is not present in manifest: {slug}")
 
 
+def _media_audit_valid(value: object) -> bool:
+    if not isinstance(value, dict):
+        return False
+    print_media = value.get("print")
+    if not isinstance(print_media, dict):
+        return False
+    return not any(
+        (
+            value.get("broken"),
+            print_media.get("broken"),
+            print_media.get("remainingCanvas"),
+            print_media.get("remainingIframe"),
+        )
+    )
+
+
 def _export_lessons(
     manifest_path: Path,
     failures_path: Path,
@@ -83,6 +99,7 @@ def _export_lessons(
                     lesson.source_text_length = result.source_text_length
                     lesson.source_tail = result.source_tail
                     lesson.warnings = result.warnings
+                    lesson.media_audit = result.media_audit
                     succeeded += 1
                     LOGGER.info(
                         "success %s: %d pages, %.1f KiB",
@@ -261,20 +278,29 @@ def main(argv: list[str] | None = None) -> int:
             for lesson in sorted(manifest.lessons, key=lambda item: item.order):
                 path = _lesson_path(args.output, lesson)
                 check = validate_pdf(path, lesson.title, lesson.source_tail)
-                status_matches = (check.valid and lesson.status == "success") or (
-                    not check.valid and lesson.status != "success"
+                media = lesson.media_audit if isinstance(lesson.media_audit, dict) else {}
+                print_media = media.get("print") if isinstance(media.get("print"), dict) else {}
+                media_valid = _media_audit_valid(media)
+                lesson_valid = check.valid and media_valid
+                status_matches = (lesson_valid and lesson.status == "success") or (
+                    not lesson_valid and lesson.status != "success"
                 )
-                results.append(
-                    {
-                        "slug": lesson.slug,
-                        "order": lesson.order,
-                        "path": str(path),
-                        "manifest_status": lesson.status,
-                        "status_matches": status_matches,
-                        **asdict(check),
-                    }
-                )
-                if check.valid:
+                result = {
+                    "slug": lesson.slug,
+                    "order": lesson.order,
+                    "path": str(path),
+                    "manifest_status": lesson.status,
+                    "status_matches": status_matches,
+                    **asdict(check),
+                    "pdf_valid": check.valid,
+                    "media_audit_present": bool(media),
+                    "media_valid": media_valid,
+                    "media_broken": len(media.get("broken") or []),
+                    "print_media_broken": len(print_media.get("broken") or []),
+                }
+                result["valid"] = lesson_valid
+                results.append(result)
+                if lesson_valid:
                     valid_lessons.append(lesson)
             book_path = args.output / "yandex_ml_handbook.pdf"
             book_result: dict[str, object] = {"exists": book_path.is_file()}
@@ -340,6 +366,43 @@ def main(argv: list[str] | None = None) -> int:
                     not bool(item["valid"]) or not bool(item["status_matches"]) for item in results
                 ),
                 "lessons": results,
+                "media": {
+                    "audited_lessons": sum(bool(item["media_audit_present"]) for item in results),
+                    "valid_lessons": sum(bool(item["media_valid"]) for item in results),
+                    "source_images": sum(
+                        len((lesson.media_audit or {}).get("images") or [])
+                        for lesson in manifest.lessons
+                    ),
+                    "styled_images": sum(
+                        len((lesson.media_audit or {}).get("styledImages") or [])
+                        for lesson in manifest.lessons
+                    ),
+                    "inline_svgs": sum(
+                        len((lesson.media_audit or {}).get("svgs") or [])
+                        for lesson in manifest.lessons
+                    ),
+                    "canvas_snapshots": sum(
+                        len((lesson.media_audit or {}).get("canvases") or [])
+                        for lesson in manifest.lessons
+                    ),
+                    "iframe_snapshots_or_fallbacks": sum(
+                        len((lesson.media_audit or {}).get("iframes") or [])
+                        for lesson in manifest.lessons
+                    ),
+                    "semantic_fallbacks": sum(
+                        len((lesson.media_audit or {}).get("fallbacks") or [])
+                        + len((lesson.media_audit or {}).get("recovered") or [])
+                        + sum(
+                            item.get("status") == "semantic-fallback"
+                            for item in (lesson.media_audit or {}).get("iframes") or []
+                        )
+                        for lesson in manifest.lessons
+                    ),
+                    "broken_assets": sum(
+                        int(item["media_broken"]) + int(item["print_media_broken"])
+                        for item in results
+                    ),
+                },
                 "book": book_result,
                 "previews": previews,
             }
@@ -347,7 +410,8 @@ def main(argv: list[str] | None = None) -> int:
             atomic_write_json(report_path, report)
             print(
                 json.dumps(
-                    {key: report[key] for key in ("valid", "invalid", "book")}, ensure_ascii=False
+                    {key: report[key] for key in ("valid", "invalid", "media", "book")},
+                    ensure_ascii=False,
                 )
             )
             return 1 if report["invalid"] else 0

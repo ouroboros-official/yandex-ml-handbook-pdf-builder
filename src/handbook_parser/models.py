@@ -26,6 +26,7 @@ class Lesson:
     source_text_length: int | None = None
     source_tail: str | None = None
     warnings: list[str] = field(default_factory=list)
+    media_audit: dict[str, Any] | None = None
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "Lesson":
